@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PhishGuard | Email Security Scanner</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        <h1>🛡️ PhishGuard</h1>
+        <p>INTELLIGENT EMAIL THREAT DETECTION</p>
+    </div>
+</header>
+
+<main>
+
+    <section class="welcome">
+        <p class="welcome-tag">CYBERSECURITY • THREAT ANALYSIS</p>
+        <h2>Stay Ahead of Phishing Attacks</h2>
+        <p>
+            Analyse suspicious emails and identify potential
+            security threats using intelligent detection.
+        </p>
+    </section>
+
+    <section class="analyser">
+
+        <div class="scanner-heading">
+            <div>
+                <p class="section-tag">THREAT DETECTION</p>
+                <h2>📧 Email Security Scanner</h2>
+                <p class="hint">
+                    Submit an email or screenshot for security analysis.
+                </p>
+            </div>
+            <span class="status-indicator">● SYSTEM READY</span>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <div class="input-section">
+
+                <label for="email">
+                    <span class="step-number">01</span>
+                    Paste Email Content
+                </label>
+
+                <textarea
+                    id="email"
+                    name="email"
+                    placeholder="Paste the suspicious email content here...&#10;&#10;Example: Dear Customer, Your account has been suspended. Verify your details immediately..."
+                >{{ email_text if not result else '' }}</textarea>
+
+                <p class="hint">
+                    Include the sender, subject, message and links
+                    whenever available.
+                </p>
+
+            </div>
+
+            <div class="or-divider">
+                <span>OR</span>
+            </div>
+
+            <div class="input-section">
+
+                <label for="email_image">
+                    <span class="step-number">02</span>
+                    Upload Email Screenshot
+                </label>
+
+                <input
+                    type="file"
+                    id="email_image"
+                    name="email_image"
+                    accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+                >
+
+                <p class="hint">
+                    Supported formats: JPG, JPEG, PNG | Maximum size: 5 MB
+                </p>
+
+            </div>
+
+            <button type="submit">
+                🔍 Analyse Email
+            </button>
+
+            <p class="privacy-note">
+                🔒 Your email is processed by this local application.
+                Avoid uploading sensitive personal information.
+            </p>
+
+        </form>
+
+        {% if error %}
+            <div class="error">
+                <strong>⚠ Analysis Notice</strong>
+                <p>{{ error }}</p>
+            </div>
+        {% endif %}
+
+        {% if result %}
+
+        <section class="result">
+
+            <div class="report-heading">
+                <div>
+                    <p class="section-tag">SCAN COMPLETED</p>
+                    <h2>🛡️ Security Analysis Report</h2>
+                </div>
+                <span class="report-status">ANALYSIS RESULT</span>
+            </div>
+
+            <div class="input-info">
+                <span>Input Source</span>
+                <strong>{{ result.input_type }}</strong>
+            </div>
+
+            <div class="score">
+                <p class="section-tag">PHISHING RISK SCORE</p>
+                <h1>{{ result.score }}<span>/100</span></h1>
+                <p>Higher scores indicate more suspicious indicators.</p>
+            </div>
+
+            <div class="risk-card">
+                <p class="section-tag">DETECTED RISK LEVEL</p>
+                <h3>{{ result.risk }}</h3>
+            </div>
+
+            <div class="report-section">
+                <h3>🔎 Security Findings</h3>
+
+                {% if result.findings %}
+                    <ul>
+                        {% for finding in result.findings %}
+                            <li>{{ finding }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No suspicious indicators were identified by the current rules.</p>
+                {% endif %}
+            </div>
+
+            {% if result.urls %}
+
+            <div class="report-section">
+                <h3>🔗 Extracted URLs</h3>
+
+                <p class="hint">
+                    These links were found in the submitted email.
+                    Do not open suspicious links.
+                </p>
+
+                <ul>
+                    {% for url in result.urls %}
+                        <li class="url-item">{{ url }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            {% endif %}
+
+            <div class="report-section">
+                <h3>📄 Extracted Email Text</h3>
+
+                <div class="extracted-text">{{ result.extracted_text }}</div>
+            </div>
+
+            <div class="recommendations">
+                <h3>🛡️ Recommended Actions</h3>
+
+                <ul>
+                    <li>Do not click suspicious links or attachments.</li>
+                    <li>Never share your password, OTP or banking details.</li>
+                    <li>Verify the sender through an official website or contact number.</li>
+                    <li>Report suspicious emails to your email provider.</li>
+                </ul>
+            </div>
+
+            <p class="disclaimer">
+                ⚠️ This report is based on rule-based heuristic analysis.
+                A low risk score does not guarantee that an email is safe.
+                Always verify suspicious messages independently.
+            </p>
+
+        </section>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+<footer>
+    <p>PhishGuard © 2026 | Email Threat Detection System</p>
+    <p>Built as a Cybersecurity Learning Project</p>
+</footer>
+
+</body>
+</html>
